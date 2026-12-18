@@ -2,11 +2,12 @@ import os
 import psycopg2
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from app.api.routes import router as secops_router
 
 app = FastAPI(
     title="SecOpsCopilot API",
     description="Permission-aware SOC incident triage & RBAC RAG platform",
-    version="0.1.0",
+    version="0.2.0",
 )
 
 app.add_middleware(
@@ -16,6 +17,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(secops_router)
 
 
 def get_db_connection():
