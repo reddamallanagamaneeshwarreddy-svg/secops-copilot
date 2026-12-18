@@ -1,0 +1,30 @@
+[
+  {
+    "runbook_name": "SSH Brute Force Response",
+    "section": "1.1 Initial Triage",
+    "classification": "INTERNAL",
+    "allowed_roles": ["tier1_analyst", "tier2_responder", "admin"],
+    "content": "Verify whether the source IP generated more than 20 failed SSH logins in 5 minutes. Check IP reputation before proposing a firewall block. Do not block internal RFC1918 subnets without Tier 2 review."
+  },
+  {
+    "runbook_name": "Phishing Attachment Triage",
+    "section": "2.1 Email Analysis",
+    "classification": "INTERNAL",
+    "allowed_roles": ["tier1_analyst", "tier2_responder", "admin"],
+    "content": "Extract file hash and sender domain. Check if any other mailbox received the same Message-ID. Propose quarantining the email and opening a Jira ticket for user awareness follow-up."
+  },
+  {
+    "runbook_name": "IAM Privilege Escalation",
+    "section": "3.1 Containment",
+    "classification": "CONFIDENTIAL",
+    "allowed_roles": ["tier2_responder", "admin"],
+    "content": "Immediately revoke active session tokens for the compromised IAM principal. Audit CloudTrail logs for unauthorized role assumptions over the past 24 hours. Escalate to Incident Commander if root or admin keys are involved."
+  },
+  {
+    "runbook_name": "Executive Breach Protocol",
+    "section": "4.1 Legal & Comms",
+    "classification": "RESTRICTED",
+    "allowed_roles": ["admin"],
+    "content": "Do not notify external parties or close related alerts without CISO and General Counsel approval. Preserve forensic disk images in the isolated evidence vault and activate the out-of-band war room channel."
+  }
+]
